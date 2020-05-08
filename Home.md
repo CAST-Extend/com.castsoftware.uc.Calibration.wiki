@@ -22,7 +22,11 @@ Welcome to the com.castsoftware.uc.Calibration wiki!
 
 CAST AIP is a complete solution for measuring an application. It becomes very critical to ensure that the application is configured right, and the analysis results are complete. This kit is an effort to ensure that all the configurations are done right, and the analysis results are complete. This is focused on doing the maximum checks in the minimum time as it comes up as a package of results rather than individual doing the individual checks. 
 
-The Validation Extension executes page displays the results for the application having been run automatically as part of the after_snapshot extensions. The detail of the validation check results and actions are shown and explained below. <br/>Once the validation results have been reviewed the "Delivery advice (by Consultant) can be selected "Ready for Delivery" or "Rework Required".
+This extension will be useful in all applications as it will provide the following information:
+
+* Check if [Transaction Calibration Kit](https://extendng.castsoftware.com/#/extension?id=com.castsoftware.uc.transactioncalibrationkit&version=latest) Extension is installed
+* The number and detail of modified objects in transactions
+* The number and detail of shared objects in transactions
 
 <a name="situation"></a>
 ##  In what situation should you install this extension?
@@ -70,10 +74,38 @@ The extension will produce an Excel report as output. Validate that the report w
 <a name="expect"></a>
 ## What results can you expect?
 
-This extension contains a set of queries which will be run against the Schema of an application and the output will be delivered in the form of Excel Workbook.<br/>
+The output Excel consists of a summary report for below indicators and the detail reports for a few checks:
 
-**Focus of this Extension is:**
-* Some Queries which help on Shared counter check, Modified objects check, Calibration Kit Applied.
+The extension output is an Excel document with the following check:
+* **Calibration Kit Applied**: Check that validates the usage of Calibration Kit Extension during the analysis.
+  * Audit result text would be 
+    * FAILED if the Calibration Kit is not installed/used
+    * PASSED otherwise
+* **No of Modified Objects**: Provides the information about modified objects in transactions in the last snapshot. A detailed report is generated with object details:
+  - Object Name
+  - Object Full Name
+  - Object Type 
+  - Object Status: It will show if the object has been Added, Updated, or remains Unchanged in the latest snapshot.
+  - Transaction Full Name
+  - Transaction Status: It will show if the transaction has been ADDED, DELETED, or MODIFIED in the latest snapshot.
+* **No of Shared Objects**: Provides the information about shared objects among transactions in the last snapshot. A detailed report is generated with the number of shared objects per object type and transaction, including the following details:
+  - Object Type
+  - Transaction Full Name
+  - Transaction Type: Type of the Entry Point object of the transaction
+  - Transaction Status: It will show if the transaction has been ADDED, DELETED, or MODIFIED in the latest snapshot.
+
+The excel document contains the following columns
+* **Audit check** includes the name of the check (for this report, see available checks above).
+* **Threshold** includes useful information about the conditions that will make the current audit PASS or FAIL.
+* **Check Value** includes the value resulting from the check executed by the current audit.
+* **Check Status** includes the result of applying the defined **Threshold** to the **Check Value**. Its value should be PASSED or FAILED.
+* **Detail Report** includes the link to the detail report sheet if available.
+* **AIA Interpretations/Actions** includes some useful information about the check and recommendations on actions to follow if the check result is FAILED.
+* **Final Verdict** include the final result of the audit report based on audit results. Its value can be GO or NO GO.
+
+The audit will fail if the [Transaction Calibration Kit Extension](https://extendng.castsoftware.com/#/extension?id=com.castsoftware.uc.transactioncalibrationkit&version=latest) is not installed. In that case, please install the latest version available and repeat the analysis and snapshot.
+
+The number of modified or shared objects in transactions are for information purposes. They won't have any impact on the audit results.
 
 <a name="Bat"></a>
 ## How to execute from CLI
