@@ -142,3 +142,8 @@ None reported yet. Please report the issues to tooling team
 ## Versions
 ### Version 1.0.0
  - Initial publication
+### Version 1.0.1
+- Fixed the issue with validation checks
+### Version 1.0.2
+- Modified the checks and added the functionality to disable mail in batch file
+
